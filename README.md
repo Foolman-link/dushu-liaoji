@@ -2,6 +2,12 @@
 
 桂林古本《伤寒杂病论》问诊 / 外治 / 白话查方原型（Next.js）。
 
+线上网站：
+
+- https://www.dushuliaoji.com
+- https://dushuliaoji.com
+- https://dushu-liaoji.vercel.app
+
 ## 功能
 
 - 渐进问诊：先分六经，再十问歌精简追问
