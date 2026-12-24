@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "ChillKai";
+  src: url("/fonts/ChillKai.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "LXGWWenKai";
+  src: url("/fonts/LXGWWenKai-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f2ebe0;
+  --bg-deep: #e6dccb;
+  --ink: #1f1a14;
+  --ink-soft: #5a4f42;
+  --paper: #fffaf2;
+  --line: #d4c6b0;
+  --cinnabar: #9c3b2f;
+  --cinnabar-soft: #c45a4a;
+  --moss: #3f5a45;
+  --gold: #a6874a;
+  --font-english: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --font-chinese: "ChillKai", "Noto Serif TC", "Noto Serif SC", serif;
+}
+
+/* 简体（locale=zh）：全站文字改用 LXGW 文楷 */
+html[data-locale="zh"] {
+  --font-chinese: "LXGWWenKai", "Noto Serif SC", serif;
+  --font-display: "LXGWWenKai", "Noto Serif SC", serif;
+  --font-body: "LXGWWenKai", "Noto Serif SC", serif;
+}
+
+html[data-locale="zh"] body {
+  font-family: "LXGWWenKai", "Noto Serif SC", serif;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-cinnabar: var(--cinnabar);
+  --color-cinnabar-soft: var(--cinnabar-soft);
+  --color-moss: var(--moss);
+  --color-gold: var(--gold);
+  --font-display: var(--font-english), var(--font-chinese);
+  --font-body: var(--font-english), var(--font-chinese);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(166, 135, 74, 0.12), transparent 45%),
+    radial-gradient(ellipse at 90% 10%, rgba(156, 59, 47, 0.08), transparent 40%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  color: var(--ink);
+  font-family: var(--font-cormorant), var(--font-body);
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes seal-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.55s ease both;
+}
+
+.animate-seal {
+  animation: seal-pulse 2.8s ease-in-out infinite;
+}
+
+/* Classical Chinese vertical columns: top→bottom, right→left */
+.prose-vertical-rl {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.14em;
+  line-height: 2;
+}
+
+.prose-vertical-rl h3 {
+  font-weight: 600;
+}
+
+/**
+ * Formula board: each block is one vertical column, tops aligned (齐平).
+ * Columns flow right → left via row-reverse.
+ */
+.formula-col-board {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 1.35rem;
+  min-height: 14rem;
+  padding-bottom: 0.25rem;
+}
+
+.formula-col {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  letter-spacing: 0.14em;
+  line-height: 2;
+  flex: 0 0 auto;
+  margin: 0;
+  max-height: 100%;
+}
+
+.formula-col-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+}
+
+.formula-col-meta {
+  font-size: 0.75rem;
+  color: var(--moss);
+}
+
+.formula-col-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.formula-col-body {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+}
